@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación</title>
+    <link rel="stylesheet" href="./output.css">
+    <style>
+        .envelope-flap {
+            transform-origin: bottom center;
+            transform: perspective(800px) rotateX(0deg);
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            backface-visibility: hidden;
+        }
+        .opened .envelope-flap {
+            transform: perspective(800px) rotateX(-180deg);
+        }
+        .envelope-flap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(250,240,220,0.95));
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            border-bottom: 1px solid rgba(148,163,184,0.35);
+        }
+        #opening-overlay.envelope-opened {
+            animation: overlayFade 0.9s ease 0.3s forwards;
+        }
+        @keyframes overlayFade {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        #main-content {
+            opacity: 0;
+            transform: translateY(24px) scale(0.98);
+            transition: opacity 0.8s ease 0.45s, transform 0.8s ease 0.45s;
+        }
+        #main-content.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-900">
+    <div id="opening-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-50/95 backdrop-blur-sm px-4 py-8">
+        <div class="space-y-6 text-center text-slate-700">
+            <div class="relative mx-auto w-[22rem] max-w-[90vw]">
+                <button id="open-envelope" type="button" aria-label="Abrir invitación" class="group relative flex h-72 w-full flex-col items-center justify-center overflow-hidden rounded-[2rem] border border-slate-200/60 bg-white shadow-[0_18px_45px_-20px_rgba(15,23,42,0.15)] transition-transform duration-500 ease-out hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-emerald-200/70">
+                    <div class="absolute inset-0 rounded-[2rem] bg-gradient-to-b from-white via-slate-50 to-slate-100"></div>
+                    <div class="envelope-flap absolute inset-x-6 top-4 h-36 rounded-[1.75rem] border border-slate-200/60 bg-slate-50 shadow-inner"></div>
+                    <div class="absolute inset-x-8 top-32 h-36 rounded-[1.5rem] bg-white shadow-xl"></div>
+                    <div class="relative z-10 mt-12 px-6 text-center">
+                        <p class="text-lg font-semibold text-slate-900">Toca para abrir</p>
+                        <p class="mt-2 text-sm text-slate-700">Invitación del Día del Médico</p>
+                    </div>
+                    <span class="absolute bottom-8 inline-flex items-center justify-center rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition group-hover:bg-emerald-700">Abrir invitación</span>
+                </button>
+            </div>
+            <p class="text-sm text-slate-500">Toca el sobre para abrir la invitación</p>
+        </div>
+    </div>
+    <main id="main-content" class="hidden">
+        <div class="relative mx-auto max-w-5xl px-4">
+            <img src="/Diseño sin título.png" alt="Invitación" class="w-full h-auto max-h-[40rem] rounded-[2rem] object-contain shadow-2xl">
+            <div class="absolute inset-0 flex items-center justify-center px-4">
+                <div class="pointer-events-none rounded-[2rem] bg-white/80 px-6 py-4 text-center shadow-2xl backdrop-blur-sm border border-slate-200">
+                    <p class="text-xs uppercase tracking-[0.24em] text-slate-500">Faltan</p>
+                    <div id="countdown" class="mt-2 grid grid-cols-[auto_auto_auto_auto] items-baseline justify-center gap-3 text-slate-900">
+                        <div>
+                            <span class="text-3xl font-semibold" id="countdown-days">0</span>
+                            <p class="text-[0.65rem] uppercase tracking-[0.24em] text-slate-500">días</p>
+                        </div>
+                        <div>
+                            <span class="text-3xl font-semibold" id="countdown-hours">0</span>
+                            <p class="text-[0.65rem] uppercase tracking-[0.24em] text-slate-500">horas</p>
+                        </div>
+                        <div>
+                            <span class="text-3xl font-semibold" id="countdown-minutes">0</span>
+                            <p class="text-[0.65rem] uppercase tracking-[0.24em] text-slate-500">min</p>
+                        </div>
+                        <div>
+                            <span class="text-3xl font-semibold" id="countdown-seconds">0</span>
+                            <p class="text-[0.65rem] uppercase tracking-[0.24em] text-slate-500">seg</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="text-center mx-auto max-w-3xl mt-6 text-lg leading-8 text-slate-800">Llegó el momento de celebrar a nuestros héroes de bata blanca. Queremos festejar tu entrega, tu paciencia y esas jornadas interminables dedicadas a salvar vidas.</p>
+        <p class="text-center mx-auto max-w-3xl mt-4 text-lg leading-8 text-slate-800">Te invitamos a una noche especial de música, cena y camaradería para brindar juntos en el Día del Médico.</p>
+        <p class="text-center mx-auto max-w-3xl mt-4 text-lg leading-8 text-slate-800 font-semibold">¡No faltes, te mereces este descanso!</p>
+        <div class="container mx-auto p-6">
+            <div class="max-w-2xl mx-auto rounded-[2rem] border border-slate-200 bg-white shadow-2xl overflow-hidden">
+                <img src="/front.jpg" alt="Invitación" class="w-full h-80 object-cover">
+                <div class="p-8 text-center">
+                    <span class="inline-flex items-center justify-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700">
+                        Invitación especial
+                    </span>
+                    <h1 class="mt-5 text-3xl font-semibold leading-tight text-slate-900">
+                        Celebremos juntos en el Día del Médico.
+                    </h1>
+                    <p class="mt-4 text-slate-600 leading-7">
+                        Restaurante La Hacienda Real
+                    </p>
+                    <p class="mt-4 text-slate-600 leading-7">
+                        14 de julio de 2026, 7:00 PM
+                    </p>
+                    <div class="mt-8 flex flex-wrap justify-center items-center gap-3">
+                        <a href="https://maps.app.goo.gl/xdHSadMd6cGPL3649" class="inline-flex items-center justify-center rounded-full bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-emerald-700 focus:outline-none">
+                            Ubicación
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const overlay = document.getElementById('opening-overlay');
+            const main = document.getElementById('main-content');
+            const button = document.getElementById('open-envelope');
+
+            button.addEventListener('click', function () {
+                button.disabled = true;
+                button.classList.add('opened');
+                overlay.classList.add('envelope-opened');
+
+                setTimeout(function () {
+                    main.classList.remove('hidden');
+                    requestAnimationFrame(function () {
+                        main.classList.add('visible');
+                    });
+                }, 850);
+
+                setTimeout(function () {
+                    overlay.classList.add('hidden');
+                }, 1400);
+            });
+
+            function updateCountdown() {
+                const targetDate = new Date('2026-07-14T19:00:00');
+                const now = new Date();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    document.getElementById('countdown').innerHTML = '<span class="text-lg font-semibold text-emerald-600">¡Llegó la cena!</span>';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('countdown-days').textContent = days;
+                document.getElementById('countdown-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('countdown-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('countdown-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
